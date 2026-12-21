@@ -64,12 +64,12 @@
           <div class="contact-actions">
             ${
               waDigits
-                ? `<a class="contact-btn contact-btn--wa" href="https://wa.me/${encodeURIComponent(waDigits)}" target="_blank" rel="noopener">💬 WhatsApp</a>`
+                ? `<a class="contact-btn contact-btn--wa" href="https://wa.me/${encodeURIComponent(waDigits)}" target="_blank" rel="noopener">WhatsApp</a>`
                 : ''
             }
             ${
               igClean
-                ? `<a class="contact-btn contact-btn--ig" href="https://instagram.com/${encodeURIComponent(igClean)}" target="_blank" rel="noopener">📸 @${escapeHtml(igClean)}</a>`
+                ? `<a class="contact-btn contact-btn--ig" href="https://instagram.com/${encodeURIComponent(igClean)}" target="_blank" rel="noopener">Instagram @${escapeHtml(igClean)}</a>`
                 : ''
             }
           </div>
@@ -77,9 +77,9 @@
             : ''
         }
         <div class="contact-meta">
-          ${contact.address ? `<div>📍 ${escapeHtml(contact.address)}</div>` : ''}
-          ${contact.hours ? `<div>🕒 ${escapeHtml(contact.hours)}</div>` : ''}
-          ${contact.email ? `<div>✉️ ${escapeHtml(contact.email)}</div>` : ''}
+          ${contact.address ? `<div>Dirección: ${escapeHtml(contact.address)}</div>` : ''}
+          ${contact.hours ? `<div>Horarios: ${escapeHtml(contact.hours)}</div>` : ''}
+          ${contact.email ? `<div>Email: ${escapeHtml(contact.email)}</div>` : ''}
         </div>
       </section>
     `

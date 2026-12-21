@@ -540,9 +540,9 @@
               Medio de Pago
             </div>
             <div class="payment-grid">
-              <button type="button" class="pay-btn ${state.paymentMethod === 'efectivo' ? 'active' : ''}" data-pay="efectivo">💵 Efectivo</button>
-              <button type="button" class="pay-btn ${state.paymentMethod === 'mercadopago' ? 'active' : ''}" data-pay="mercadopago">📱 MP / QR</button>
-              <button type="button" class="pay-btn pay-btn--full ${state.paymentMethod === 'cortesia' ? 'active' : ''}" data-pay="cortesia">🎁 Cortesía / Invitación</button>
+              <button type="button" class="pay-btn ${state.paymentMethod === 'efectivo' ? 'active' : ''}" data-pay="efectivo">Efectivo</button>
+              <button type="button" class="pay-btn ${state.paymentMethod === 'mercadopago' ? 'active' : ''}" data-pay="mercadopago">MP / QR</button>
+              <button type="button" class="pay-btn pay-btn--full ${state.paymentMethod === 'cortesia' ? 'active' : ''}" data-pay="cortesia">Cortesía / Invitación</button>
             </div>
           </div>
 
@@ -550,7 +550,7 @@
             state.paymentMethod === 'mercadopago' && (state.settings.mp_qr_image || state.settings.contact_mp_alias)
               ? `
             <button type="button" id="btn-show-mp-qr" class="btn btn--info btn--block">
-              📱 Ver QR / Alias de Pago${state.settings.contact_mp_alias ? ` (${escapeHtml(state.settings.contact_mp_alias)})` : ''}
+              Ver QR / Alias de Pago${state.settings.contact_mp_alias ? ` (${escapeHtml(state.settings.contact_mp_alias)})` : ''}
             </button>
           `
               : ''
@@ -594,7 +594,7 @@
                 <div style="color:var(--text-muted);font-size:0.75rem;">${formatTime(lastSale.created_at)} · ${escapeHtml(lastSale.user_name)}</div>
               </div>
               <button type="button" class="btn btn--danger btn--sm" id="btn-void-last" data-void-id="${lastSale.id}" data-void-num="${lastSale.ticket_number}">
-                ↩ Anular
+                Anular
               </button>
             </div>
           `
@@ -701,7 +701,7 @@
       `
       <div class="modal-header">
         <h3>Anular Ticket #${ticketNumber}</h3>
-        <button type="button" class="btn btn--ghost btn--sm" id="modal-close-x">✕</button>
+        <button type="button" class="btn btn--ghost btn--sm" id="modal-close-x">Cerrar</button>
       </div>
       <p style="color:var(--text-muted);margin-bottom:14px;font-size:0.9rem;">
         Al anular la venta, se revertirá automáticamente todo el stock descontado por las recetas de este ticket y quedará registrado en el historial.
@@ -832,7 +832,7 @@
       `
       <div class="modal-header">
         <h3>Abrir Nueva Jornada / Noche</h3>
-        <button type="button" class="btn btn--ghost btn--sm" id="modal-close-x">✕</button>
+        <button type="button" class="btn btn--ghost btn--sm" id="modal-close-x">Cerrar</button>
       </div>
       <form id="form-open-night">
         <div class="field">
@@ -880,7 +880,7 @@
       `
       <div class="modal-header">
         <h3>Cerrar Jornada: ${escapeHtml(summary.night.name)}</h3>
-        <button type="button" class="btn btn--ghost btn--sm" id="modal-close-x">✕</button>
+        <button type="button" class="btn btn--ghost btn--sm" id="modal-close-x">Cerrar</button>
       </div>
       <div class="kpi-grid" style="grid-template-columns:1fr 1fr;margin-bottom:14px;">
         <div class="kpi-card">
@@ -1059,13 +1059,13 @@
           }
         </div>
         <div class="btn-group">
-          ${!hasOpenNight ? `<button type="button" class="btn btn--success" id="btn-open-night">🌙 Abrir Noche</button>` : ''}
+          ${!hasOpenNight ? `<button type="button" class="btn btn--success" id="btn-open-night">Abrir Noche</button>` : ''}
           ${
             summary
               ? `
-            <button type="button" class="btn btn--info" id="btn-export-csv">⬇ Exportar CSV</button>
-            <button type="button" class="btn btn--ghost" id="btn-print-night">🖨 Imprimir / PDF</button>
-            ${isViewingOpen ? `<button type="button" class="btn btn--danger-solid" id="btn-close-night">🔒 Cerrar Noche</button>` : ''}
+            <button type="button" class="btn btn--info" id="btn-export-csv">Exportar CSV</button>
+            <button type="button" class="btn btn--ghost" id="btn-print-night">Imprimir / PDF</button>
+            ${isViewingOpen ? `<button type="button" class="btn btn--danger-solid" id="btn-close-night">Cerrar Noche</button>` : ''}
           `
               : ''
           }
@@ -1136,7 +1136,7 @@
         <div class="card" style="text-align:center;padding:42px 20px;">
           <h3 style="margin-bottom:8px;">No hay ninguna jornada activa</h3>
           <p style="color:var(--text-muted);margin-bottom:18px;">Abrí una noche (ej: ${escapeHtml(suggestNightName())}) para comenzar a operar la barra sin corte a medianoche.</p>
-          <button type="button" class="btn btn--success btn--lg" id="btn-open-night-empty">🌙 Abrir Nueva Noche</button>
+          <button type="button" class="btn btn--success btn--lg" id="btn-open-night-empty">Abrir Nueva Noche</button>
         </div>
       `;
     } else if (state.jornadaSubTab === 'resumen') {
@@ -1149,17 +1149,17 @@
             <div class="kpi-sub">${summary.totals.completed_tickets} tickets · ${summary.totals.voided_tickets} anulados</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">💵 Efectivo</div>
+            <div class="kpi-label">Efectivo</div>
             <div class="kpi-value">${formatMoney(p.efectivo.total)}</div>
             <div class="kpi-sub">${p.efectivo.count} tickets · En caja: ${formatMoney(summary.totals.expected_cash_drawer)}</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">📱 Mercado Pago / QR</div>
+            <div class="kpi-label">Mercado Pago / QR</div>
             <div class="kpi-value">${formatMoney(p.mercadopago.total)}</div>
             <div class="kpi-sub">${p.mercadopago.count} tickets</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">🎁 Cortesías</div>
+            <div class="kpi-label">Cortesías</div>
             <div class="kpi-value">${p.cortesia.count}</div>
             <div class="kpi-sub">Valor carta: ${formatMoney(p.cortesia.nominal_total)}</div>
           </div>
@@ -1244,7 +1244,7 @@
         <div class="card">
           <div class="card-title">
             <span>Conteo Físico de Cierre (Opcional)</span>
-            <button type="button" class="btn btn--primary btn--sm" id="btn-save-physical">💾 Guardar Conteo</button>
+            <button type="button" class="btn btn--primary btn--sm" id="btn-save-physical">Guardar Conteo</button>
           </div>
           <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:14px;">
             Ingresá lo que quedó físicamente en barra (en <strong>ml</strong> o <strong>unidades</strong>) para detectar sobrantes o faltantes frente al stock esperado por el sistema.
@@ -1484,7 +1484,7 @@
       `
       <div class="modal-header">
         <h3>${existing ? 'Editar Insumo' : 'Nuevo Insumo'}</h3>
-        <button type="button" class="btn btn--ghost btn--sm" id="modal-close-x">✕</button>
+        <button type="button" class="btn btn--ghost btn--sm" id="modal-close-x">Cerrar</button>
       </div>
       <form id="form-ingredient">
         <div class="field">
@@ -1568,7 +1568,7 @@
       `
       <div class="modal-header">
         <h3>Ingreso / Reposición: ${escapeHtml(ing.name)}</h3>
-        <button type="button" class="btn btn--ghost btn--sm" id="modal-close-x">✕</button>
+        <button type="button" class="btn btn--ghost btn--sm" id="modal-close-x">Cerrar</button>
       </div>
       <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:14px;">
         Stock actual: <strong style="color:#fff;">${formatQty(ing.stock, ing.unit)}</strong>
@@ -1636,7 +1636,7 @@
       `
       <div class="modal-header">
         <h3>Merma / Rotura / Cortesía: ${escapeHtml(ing.name)}</h3>
-        <button type="button" class="btn btn--ghost btn--sm" id="modal-close-x">✕</button>
+        <button type="button" class="btn btn--ghost btn--sm" id="modal-close-x">Cerrar</button>
       </div>
       <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:14px;">
         Stock actual: <strong style="color:#fff;">${formatQty(ing.stock, ing.unit)}</strong> · Usuario registrado: <strong>${escapeHtml(state.user.name)}</strong>
@@ -1710,7 +1710,7 @@
         lowItems.length > 0
           ? `
         <div class="alert alert--warn" style="margin-top:0;margin-bottom:16px;">
-          ⚠️ <strong>STOCK BAJO (${lowItems.length}):</strong>
+          <strong>STOCK BAJO (${lowItems.length}):</strong>
           ${lowItems.map((i) => `${escapeHtml(i.name)} (${formatQtyShort(i.stock, i.unit)})`).join(' · ')}
         </div>
       `
@@ -1865,7 +1865,7 @@
       `
       <div class="modal-header">
         <h3>${existing ? 'Editar Categoría' : 'Nueva Categoría'}</h3>
-        <button type="button" class="btn btn--ghost btn--sm" id="modal-close-x">✕</button>
+        <button type="button" class="btn btn--ghost btn--sm" id="modal-close-x">Cerrar</button>
       </div>
       <form id="form-cat">
         <div class="field">
@@ -1929,7 +1929,7 @@
       `
       <div class="modal-header">
         <h3>${existing ? 'Editar Producto' : 'Nuevo Producto'}</h3>
-        <button type="button" class="btn btn--ghost btn--sm" id="modal-close-x">✕</button>
+        <button type="button" class="btn btn--ghost btn--sm" id="modal-close-x">Cerrar</button>
       </div>
       <form id="form-product">
         <div class="field">
@@ -2049,7 +2049,7 @@
       <div class="card">
         <div class="card-title">
           <span>Secciones en la Carta Pública (Ocultar / Agotado en 1 toque)</span>
-          <a href="${escapeHtml(getCartaHref())}" target="_blank" rel="noopener" class="btn btn--ghost btn--sm">Ver Carta ↗</a>
+          <a href="${escapeHtml(getCartaHref())}" target="_blank" rel="noopener" class="btn btn--ghost btn--sm">Ver Carta</a>
         </div>
         <div class="grid-2">
           ${state.categories
@@ -2078,12 +2078,12 @@
                   </div>
                   <div class="btn-group">
                     <button type="button" class="btn btn--sm ${c.is_active ? 'btn--ghost' : 'btn--success'}" data-cat-toggle-active="${c.id}">
-                      ${c.is_active ? '👁 Ocultar sección' : '👁 Mostrar sección'}
+                      ${c.is_active ? 'Ocultar sección' : 'Mostrar sección'}
                     </button>
                     <button type="button" class="btn btn--sm ${c.is_out_of_stock ? 'btn--success' : 'btn--danger'}" data-cat-toggle-out="${c.id}">
-                      ${c.is_out_of_stock ? '✓ Marcar disponible' : '🚫 Marcar agotado'}
+                      ${c.is_out_of_stock ? 'Marcar disponible' : 'Marcar agotado'}
                     </button>
-                    <button type="button" class="btn btn--sm btn--ghost" data-edit-cat="${c.id}">✎ Renombrar</button>
+                    <button type="button" class="btn btn--sm btn--ghost" data-edit-cat="${c.id}">Renombrar</button>
                   </div>
                 </div>
               `;
@@ -2281,7 +2281,7 @@
       `
       <div class="modal-header">
         <h3>Pago con Mercado Pago / QR</h3>
-        <button type="button" class="btn btn--ghost btn--sm" id="modal-close-x">✕</button>
+        <button type="button" class="btn btn--ghost btn--sm" id="modal-close-x">Cerrar</button>
       </div>
       <div style="text-align:center;">
         ${amount > 0 ? `<div style="font-size:1.8rem;font-weight:900;color:#ffffff;margin-bottom:12px;">${formatMoney(amount)}</div>` : ''}
@@ -2328,7 +2328,7 @@
     mainContent.innerHTML = `
       <div class="section-bar">
         <h2>QR Carta de Precios y QR de Pago</h2>
-        <a href="${escapeHtml(getCartaHref())}" target="_blank" rel="noopener" class="btn btn--primary">Abrir Carta Pública ↗</a>
+        <a href="${escapeHtml(getCartaHref())}" target="_blank" rel="noopener" class="btn btn--primary">Abrir Carta Pública</a>
       </div>
 
       <div class="qr-layout">
@@ -2346,10 +2346,10 @@
               Este código QR apunta directamente a la carta pública en vivo (<code>/carta</code>), sin contraseña ni datos internos. Cada cambio de precio, producto o dato de contacto se actualiza al instante.
             </p>
             <div class="btn-group" style="margin-bottom:16px;">
-              <button type="button" class="btn btn--primary" id="btn-dl-qr-png">⬇ Descargar QR PNG (Alta Calidad)</button>
-              <button type="button" class="btn btn--success" id="btn-dl-poster-png">⬇ Descargar Cartel PNG (${escapeHtml(venue)})</button>
-              <button type="button" class="btn btn--info" id="btn-print-poster">🖨 Imprimir Cartel / Mesa</button>
-              <button type="button" class="btn btn--ghost" id="btn-copy-carta-url">📋 Copiar Link</button>
+              <button type="button" class="btn btn--primary" id="btn-dl-qr-png">Descargar QR PNG (Alta Calidad)</button>
+              <button type="button" class="btn btn--success" id="btn-dl-poster-png">Descargar Cartel PNG (${escapeHtml(venue)})</button>
+              <button type="button" class="btn btn--info" id="btn-print-poster">Imprimir Cartel / Mesa</button>
+              <button type="button" class="btn btn--ghost" id="btn-copy-carta-url">Copiar Link</button>
             </div>
           </div>
 
@@ -2552,8 +2552,8 @@
       <div class="section-bar">
         <h2>Datos del Local y Contacto</h2>
         <div class="btn-group">
-          <button type="button" class="btn btn--info" id="btn-go-qr">Ver QR Carta y Pago →</button>
-          <a href="${escapeHtml(getCartaHref())}" target="_blank" rel="noopener" class="btn btn--primary">Ver en Carta Pública ↗</a>
+          <button type="button" class="btn btn--info" id="btn-go-qr">Ver QR Carta y Pago</button>
+          <a href="${escapeHtml(getCartaHref())}" target="_blank" rel="noopener" class="btn btn--primary">Ver en Carta Pública</a>
         </div>
       </div>
 
@@ -2600,7 +2600,7 @@
               <label for="c-note">Mensaje / Aviso en Carta Pública (opcional)</label>
               <textarea id="c-note" placeholder="Ej: Consultá por mesas VIP y cumpleaños por WhatsApp · Prohibida la venta de alcohol a menores de 18 años.">${escapeHtml(s.contact_note || '')}</textarea>
             </div>
-            <button type="submit" class="btn btn--primary btn--lg btn--block">💾 Guardar Datos de Contacto</button>
+            <button type="submit" class="btn btn--primary btn--lg btn--block">Guardar Datos de Contacto</button>
           </form>
         </div>
 
@@ -2611,12 +2611,12 @@
             <div style="font-family:var(--font-display);font-size:1.35rem;font-weight:700;letter-spacing:0.14em;margin-bottom:12px;color:#ffffff;">${escapeHtml(s.venue_name || 'LA MANSION 247')}</div>
             ${s.contact_note ? `<p style="color:#d4d4d8;font-size:0.88rem;margin-bottom:14px;">${escapeHtml(s.contact_note)}</p>` : ''}
             <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:12px;">
-              ${waDigits ? `<span class="badge badge--ok" style="padding:7px 13px;font-size:0.82rem;">💬 WhatsApp: ${escapeHtml(s.contact_whatsapp)}</span>` : ''}
-              ${igClean ? `<span class="badge badge--danger" style="padding:7px 13px;font-size:0.82rem;">📸 @${escapeHtml(igClean)}</span>` : ''}
+              ${waDigits ? `<span class="badge badge--ok" style="padding:7px 13px;font-size:0.76rem;">WhatsApp: ${escapeHtml(s.contact_whatsapp)}</span>` : ''}
+              ${igClean ? `<span class="badge badge--danger" style="padding:7px 13px;font-size:0.76rem;">Instagram: @${escapeHtml(igClean)}</span>` : ''}
             </div>
-            ${s.contact_address ? `<div style="color:#ffffff;font-size:0.88rem;margin-bottom:4px;">📍 ${escapeHtml(s.contact_address)}</div>` : ''}
-            ${s.contact_hours ? `<div style="color:#a1a1aa;font-size:0.84rem;margin-bottom:4px;">🕒 ${escapeHtml(s.contact_hours)}</div>` : ''}
-            ${s.contact_email ? `<div style="color:#a1a1aa;font-size:0.84rem;">✉️ ${escapeHtml(s.contact_email)}</div>` : ''}
+            ${s.contact_address ? `<div style="color:#ffffff;font-size:0.86rem;margin-bottom:4px;">Dirección: ${escapeHtml(s.contact_address)}</div>` : ''}
+            ${s.contact_hours ? `<div style="color:#a1a1aa;font-size:0.84rem;margin-bottom:4px;">Horarios: ${escapeHtml(s.contact_hours)}</div>` : ''}
+            ${s.contact_email ? `<div style="color:#a1a1aa;font-size:0.84rem;">Email: ${escapeHtml(s.contact_email)}</div>` : ''}
             ${
               !waDigits && !igClean && !s.contact_address && !s.contact_hours && !s.contact_email && !s.contact_note
                 ? `<div style="color:var(--text-muted);font-size:0.88rem;padding:12px 0;">Completá los datos del formulario para mostrarlos en la carta QR de tus clientes.</div>`
@@ -2629,7 +2629,7 @@
             <div style="margin-top:14px;padding:12px 14px;border-radius:2px;background:rgba(143,18,44,0.2);border:1px solid rgba(179,25,56,0.5);font-size:0.86rem;">
               <strong>Cobros MP en Barra:</strong>
               ${s.contact_mp_alias ? `Alias <code>${escapeHtml(s.contact_mp_alias)}</code>` : ''}
-              ${s.mp_qr_image ? ' · Imagen QR cargada ✓' : ' · Podés subir tu imagen de QR en la pestaña "QR Carta y Pago".'}
+              ${s.mp_qr_image ? ' · Imagen QR cargada' : ' · Podés subir tu imagen de QR en la pestaña "QR Carta y Pago".'}
             </div>
           `
               : ''
@@ -2672,7 +2672,7 @@
       `
       <div class="modal-header">
         <h3>${existing ? `Editar Usuario: ${escapeHtml(existing.username)}` : 'Nuevo Usuario'}</h3>
-        <button type="button" class="btn btn--ghost btn--sm" id="modal-close-x">✕</button>
+        <button type="button" class="btn btn--ghost btn--sm" id="modal-close-x">Cerrar</button>
       </div>
       <form id="form-user">
         ${
@@ -2812,12 +2812,36 @@
     });
   }
 
+  // Exponer controlador para el Manual Interactivo paso a paso
+  window.MansionApp = {
+    async navigateTo(role, tab) {
+      if (role && getOperatorRole() !== role) {
+        setOperatorRole(role);
+        state.activeTab = tab || (role === 'admin' ? 'jornada' : 'pos');
+        await loadBootstrap(false);
+        if (role === 'admin' && state.activeTab === 'jornada') {
+          loadNightsList().catch(() => {});
+        }
+        return;
+      }
+      if (tab && state.activeTab !== tab) {
+        await switchTab(tab);
+      }
+    },
+    getCurrentState() {
+      return { role: getOperatorRole(), tab: state.activeTab };
+    }
+  };
+
   // =========================================================
   // INIT (ACCESO DIRECTO SIN CONTRASEÑAS)
   // =========================================================
   async function init() {
     try {
       await enterApp();
+      if (window.MansionTour) {
+        window.MansionTour.maybeStartFirstTime();
+      }
     } catch (err) {
       showToast(err.message || 'Error al inicializar el sistema', 'error');
     }

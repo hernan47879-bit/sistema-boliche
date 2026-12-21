@@ -189,6 +189,13 @@ body {
   font-size: 0.72rem;
 }
 
+.btn--xs {
+  min-height: 28px;
+  padding: 0 10px;
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+}
+
 .btn--lg {
   min-height: 52px;
   padding: 0 24px;
@@ -1313,6 +1320,174 @@ tr.row-voided {
   height: 18px;
   min-height: 18px;
   accent-color: #8f122c;
+}
+
+/* =========================================================
+   MANUAL INTERACTIVO PASO A PASO (GLOBO SEÑALADOR)
+   ========================================================= */
+.tour-backdrop {
+  position: fixed;
+  inset: 0;
+  background: transparent;
+  z-index: 300;
+}
+
+.tour-spotlight {
+  position: fixed;
+  z-index: 305;
+  pointer-events: none;
+  border: 2px solid #b31938;
+  border-radius: var(--radius);
+  box-shadow:
+    0 0 0 4px rgba(179, 25, 56, 0.35),
+    0 0 0 9999px rgba(0, 0, 0, 0.72);
+  transition: left 0.22s ease, top 0.22s ease, width 0.22s ease, height 0.22s ease;
+}
+
+.tour-balloon {
+  position: fixed;
+  z-index: 320;
+  background: #0e0e12;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-top: 3px solid #b31938;
+  border-radius: var(--radius);
+  padding: 18px 20px 16px;
+  color: #ffffff;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.88);
+  transition: left 0.22s ease, top 0.22s ease;
+}
+
+.tour-arrow {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: #0e0e12;
+  border-left: 1px solid rgba(255, 255, 255, 0.25);
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  transform: rotate(45deg);
+}
+
+.tour-balloon[data-placement="bottom"] .tour-arrow {
+  top: -8px;
+  margin-left: -6px;
+  border-left-color: #b31938;
+  border-top-color: #b31938;
+}
+
+.tour-balloon[data-placement="top"] .tour-arrow {
+  bottom: -7px;
+  margin-left: -6px;
+  transform: rotate(225deg);
+}
+
+.tour-balloon[data-placement="left"] .tour-arrow {
+  right: -7px;
+  margin-top: -6px;
+  transform: rotate(135deg);
+}
+
+.tour-balloon[data-placement="right"] .tour-arrow {
+  left: -7px;
+  margin-top: -6px;
+  transform: rotate(-45deg);
+}
+
+.tour-balloon[data-placement="center"] .tour-arrow {
+  display: none;
+}
+
+.tour-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.tour-counter {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #d4d4d8;
+}
+
+.tour-close {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #a1a1aa;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.tour-close:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.tour-progress {
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+
+.tour-progress span {
+  display: block;
+  height: 100%;
+  background: #b31938;
+  transition: width 0.2s ease;
+}
+
+.tour-title {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.tour-body {
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: #d4d4d8;
+}
+
+.tour-para {
+  margin-bottom: 10px;
+}
+
+.tour-para:last-child {
+  margin-bottom: 0;
+}
+
+.tour-list {
+  margin: 0 0 4px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tour-list li {
+  color: #e4e4e7;
+}
+
+.tour-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 /* =========================================================
