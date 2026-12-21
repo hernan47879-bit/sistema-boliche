@@ -2261,7 +2261,10 @@
   function getCartaUrl() {
     const custom = (state.settings.public_base_url || '').trim().replace(/\/+$/, '');
     if (custom) return `${custom}/carta`;
-    if (isFileMode) return 'https://lamansion247.up.railway.app/carta';
+    if (window.location.protocol === 'file:') return 'https://lamansion247.up.railway.app/carta';
+    if (/\.github\.io$/i.test(window.location.hostname)) {
+      return new URL('carta.html', window.location.href).href;
+    }
     return `${window.location.origin}/carta`;
   }
 

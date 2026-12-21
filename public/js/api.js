@@ -3,7 +3,9 @@
 
   const STORAGE_KEY = 'mansion247_local_db_v1';
   const ROLE_KEY = 'mansion247_operator_role';
-  const isFileMode = global.location && global.location.protocol === 'file:';
+  const isFileMode =
+    Boolean(global.location) &&
+    (global.location.protocol === 'file:' || /\.github\.io$/i.test(global.location.hostname));
 
   const arsFormatter = new Intl.NumberFormat('es-AR', { maximumFractionDigits: 0 });
   const numFormatter = new Intl.NumberFormat('es-AR', { maximumFractionDigits: 2 });
