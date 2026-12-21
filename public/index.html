@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#07070C" />
+  <title>LA MANSION 247 — Sistema de Barra & Gestión</title>
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <div class="ambient-glow ambient-glow--top" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--bottom" aria-hidden="true"></div>
+
+  <!-- MAIN APP (ACCESO DIRECTO SIN CONTRASEÑAS) -->
+  <div id="app-view" class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <div class="brand-lockup">
+            <span class="brand-emblem">247</span>
+            <div>
+              <span class="brand-badge-inline" id="topbar-mode-badge">PANEL · ADMINISTRACIÓN</span>
+              <span class="brand-mark" id="app-venue-name">LA MANSION 247</span>
+            </div>
+          </div>
+          <button type="button" id="night-status-pill" class="status-pill status-pill--closed">
+            <span class="dot"></span>
+            <span id="night-status-text">Sin noche abierta</span>
+          </button>
+          <button type="button" id="low-stock-pill" class="status-pill status-pill--warn hidden">
+            ⚠️ <span id="low-stock-count">0</span> Stock Bajo
+          </button>
+        </div>
+        <div class="topbar-right">
+          <div class="role-switcher" role="group" aria-label="Modo de vista">
+            <button type="button" class="role-btn active" data-switch-role="admin">Admin</button>
+            <button type="button" class="role-btn" data-switch-role="barra">Barra</button>
+          </div>
+          <a id="topbar-carta-link" href="carta.html" target="_blank" rel="noopener" class="btn btn--primary btn--sm">Carta Pública ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <nav class="main-nav" id="main-nav" aria-label="Navegación principal"></nav>
+
+    <main id="main-content" class="main-content"></main>
+  </div>
+
+  <!-- MODAL CONTAINER -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div id="modal-box" class="modal-box"></div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- PRINTABLE REPORT AREA (only visible when printing) -->
+  <div id="print-root" class="print-only"></div>
+
+  <script src="js/qrcode.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "la-mansion-247-barra",
+  "version": "1.0.0",
+  "description": "Sistema full-stack de gestión de barra, stock por recetas, caja por jornada nocturna y carta QR pública para LA MANSION 247",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  }
+}

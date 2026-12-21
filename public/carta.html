@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#07070B" />
+  <title>LA MANSION 247 — Carta de Precios</title>
+  <link rel="stylesheet" href="css/carta.css" />
+</head>
+<body>
+  <div class="ambient-glow ambient-glow--top" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--bottom" aria-hidden="true"></div>
+
+  <div class="carta-shell">
+    <header class="carta-header">
+      <div class="brand-badge">BARRA · CARTA OFICIAL</div>
+      <h1 id="venue-name" class="brand-title">LA MANSION 247</h1>
+      <div class="live-status" id="live-status">
+        <span class="live-dot"></span>
+        <span>Precios actualizados en vivo</span>
+      </div>
+    </header>
+
+    <nav class="cat-nav" id="cat-nav" aria-label="Categorías de la carta"></nav>
+
+    <main class="carta-main" id="carta-content">
+      <div class="loading-card">
+        <div class="spinner"></div>
+        <p>Cargando carta de la barra…</p>
+      </div>
+    </main>
+
+    <footer class="carta-footer">
+      <p id="footer-venue">LA MANSION 247</p>
+      <p class="footer-sub">Precios expresados en pesos argentinos (ARS) · Sujetos a disponibilidad</p>
+    </footer>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/carta.js"></script>
+</body>
+</html>
