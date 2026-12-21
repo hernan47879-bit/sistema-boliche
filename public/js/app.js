@@ -2057,7 +2057,7 @@
               const isTragos = /trago/i.test(c.name);
               const count = state.products.filter((p) => p.category_id === c.id).length;
               return `
-                <div style="padding:16px;border-radius:14px;background:rgba(255,255,255,0.035);border:1px solid ${isTragos ? 'rgba(185,28,60,0.55)' : 'var(--border)'};display:flex;flex-direction:column;gap:12px;">
+                <div style="padding:18px;border-radius:2px;background:rgba(255,255,255,0.03);border:1px solid ${isTragos ? 'rgba(179,25,56,0.55)' : 'var(--border)'};display:flex;flex-direction:column;gap:12px;">
                   <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
                     <div style="display:flex;align-items:center;gap:10px;">
                       <span class="cat-dot" style="background:${escapeHtml(c.color)}"></span>
@@ -2287,14 +2287,14 @@
         ${amount > 0 ? `<div style="font-size:1.8rem;font-weight:900;color:#ffffff;margin-bottom:12px;">${formatMoney(amount)}</div>` : ''}
         ${
           qrImg
-            ? `<div style="background:#fff;padding:16px;border-radius:18px;display:inline-block;margin-bottom:14px;border:3px solid #9b1431;">
-                 <img src="${qrImg}" alt="QR Mercado Pago" style="max-width:260px;max-height:260px;display:block;border-radius:8px;" />
+            ? `<div style="background:#fff;padding:16px;border-radius:2px;display:inline-block;margin-bottom:14px;border:2px solid #8f122c;">
+                 <img src="${qrImg}" alt="QR Mercado Pago" style="max-width:260px;max-height:260px;display:block;" />
                </div>`
             : ''
         }
         ${
           alias
-            ? `<div style="padding:12px 16px;border-radius:12px;background:#0b0b0e;border:1px solid rgba(185,28,60,0.45);font-size:1.05rem;">
+            ? `<div style="padding:12px 16px;border-radius:2px;background:#0a0a0d;border:1px solid rgba(179,25,56,0.45);font-size:1.05rem;">
                  <div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;font-weight:800;">Alias / CVU</div>
                  <strong style="color:#ffffff;letter-spacing:0.04em;">${escapeHtml(alias)}</strong>
                </div>`
@@ -2359,7 +2359,7 @@
               Subí la imagen de tu QR de Mercado Pago (o generá uno pegando un link de cobro). Cuando en <strong>Barra</strong> elijan <strong>MP / QR</strong>, podrán mostrarlo en pantalla al instante.
             </p>
             <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;">
-              <div style="width:150px;height:150px;border-radius:14px;background:${mpQrImg ? '#fff' : '#0c0c15'};border:1px solid var(--border);display:flex;align-items:center;justify-content:center;padding:8px;overflow:hidden;flex-shrink:0;">
+              <div style="width:150px;height:150px;border-radius:2px;background:${mpQrImg ? '#fff' : '#0a0a0d'};border:1px solid var(--border);display:flex;align-items:center;justify-content:center;padding:8px;overflow:hidden;flex-shrink:0;">
                 ${
                   mpQrImg
                     ? `<img src="${mpQrImg}" alt="QR de Pago" style="max-width:100%;max-height:100%;object-fit:contain;" />`
@@ -2606,9 +2606,9 @@
 
         <div class="card">
           <div class="card-title">Vista Previa en Carta Pública (/carta)</div>
-          <div style="background:#070709;border:1px solid rgba(185,28,60,0.5);border-radius:16px;padding:20px;text-align:center;">
-            <div style="font-size:0.7rem;letter-spacing:0.2em;color:#ffffff;font-weight:800;margin-bottom:6px;">CONTACTO & REDES</div>
-            <div style="font-size:1.35rem;font-weight:900;margin-bottom:10px;color:#ffffff;">${escapeHtml(s.venue_name || 'LA MANSION 247')}</div>
+          <div style="background:#070709;border:1px solid rgba(179,25,56,0.5);border-radius:2px;padding:22px;text-align:center;">
+            <div style="font-family:var(--font-display);font-size:0.72rem;letter-spacing:0.24em;color:#ffffff;font-weight:600;margin-bottom:8px;">CONTACTO & REDES</div>
+            <div style="font-family:var(--font-display);font-size:1.35rem;font-weight:700;letter-spacing:0.14em;margin-bottom:12px;color:#ffffff;">${escapeHtml(s.venue_name || 'LA MANSION 247')}</div>
             ${s.contact_note ? `<p style="color:#d4d4d8;font-size:0.88rem;margin-bottom:14px;">${escapeHtml(s.contact_note)}</p>` : ''}
             <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:12px;">
               ${waDigits ? `<span class="badge badge--ok" style="padding:7px 13px;font-size:0.82rem;">💬 WhatsApp: ${escapeHtml(s.contact_whatsapp)}</span>` : ''}
@@ -2626,7 +2626,7 @@
           ${
             s.contact_mp_alias || s.mp_qr_image
               ? `
-            <div style="margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(155,20,49,0.2);border:1px solid rgba(185,28,60,0.5);font-size:0.86rem;">
+            <div style="margin-top:14px;padding:12px 14px;border-radius:2px;background:rgba(143,18,44,0.2);border:1px solid rgba(179,25,56,0.5);font-size:0.86rem;">
               <strong>Cobros MP en Barra:</strong>
               ${s.contact_mp_alias ? `Alias <code>${escapeHtml(s.contact_mp_alias)}</code>` : ''}
               ${s.mp_qr_image ? ' · Imagen QR cargada ✓' : ' · Podés subir tu imagen de QR en la pestaña "QR Carta y Pago".'}

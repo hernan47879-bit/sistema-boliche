@@ -471,27 +471,25 @@
     ctx.strokeRect(68, 68, W - 136, H - 136);
 
     // Header Title
-    ctx.fillStyle = '#E4E4E7';
+    ctx.fillStyle = '#D4D4D8';
     ctx.textAlign = 'center';
-    ctx.font = '700 32px system-ui, -apple-system, Segoe UI, sans-serif';
-    ctx.fillText('BARRA · CARTA DE PRECIOS', W / 2, 175);
+    ctx.font = '600 30px Georgia, "Times New Roman", serif';
+    ctx.fillText('BARRA  ·  CARTA DE PRECIOS', W / 2, 175);
 
     ctx.fillStyle = '#FFFFFF';
-    ctx.font = '900 84px system-ui, -apple-system, Segoe UI, sans-serif';
+    ctx.font = '700 80px Georgia, "Times New Roman", serif';
     ctx.fillText(venueName.toUpperCase(), W / 2, 278);
 
     // Bordó accent divider
-    ctx.fillStyle = '#B91C3C';
-    ctx.fillRect(W / 2 - 150, 316, 300, 6);
+    ctx.fillStyle = '#B31938';
+    ctx.fillRect(W / 2 - 160, 316, 320, 4);
 
-    // White QR Container Card
+    // Sharp White QR Container Card
     const cardSize = 820;
     const cardX = (W - cardSize) / 2;
     const cardY = 390;
     ctx.fillStyle = '#FFFFFF';
-    ctx.beginPath();
-    ctx.roundRect(cardX, cardY, cardSize, cardSize, 36);
-    ctx.fill();
+    ctx.fillRect(cardX, cardY, cardSize, cardSize);
 
     // Draw crisp QR centered inside card
     const qrCanvas = document.createElement('canvas');
